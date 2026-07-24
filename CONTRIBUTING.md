@@ -39,7 +39,9 @@ PR 流程、提交规范、测试要求与编码规范。提 bug / 功能建议�
    `docs/xxx`（文档）。修 issue 时推荐直接 `gh issue develop <n> --name fix/<n>-xxx --checkout`
    建关联分支（见 issue-workflow.md §2.4）。
 3. 写代码 **+ 配套单元测试 + 必要的 `example/` 示例 / 文档**（见 §4 测试要求；新增公开
-   API 没测试 / 没示例的 PR 不予合并）。
+   API 没测试 / 没示例的 PR 不予合并）。同时必须按 [`AGENTS.md`](AGENTS.md) 判断最终差异是否影响
+   与本项目绑定的 `tgf-server-dev` Skill：有影响时同步仓库 Skill、安装副本和对应验证；无影响时在
+   PR 中记录 `not_required` 及依据，禁止为了形式上的“同步”做无意义改动。
 4. 本地跑通自检（缺一不可）：
 
    ```bash
