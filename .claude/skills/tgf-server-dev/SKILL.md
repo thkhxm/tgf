@@ -39,8 +39,45 @@ description: >
 
 ## 3. 调用生成器
 
-优先使用 PATH 中的 `tgfctl`。未安装时使用公开模块运行。
-已安装工具的入口是 `tgfctl init ...`；下面的 `go run` 形式与它等价：
+不要直接信任 PATH 中的 `tgfctl`：它可能是旧版，且 `go install` 的输出目录也可能不在 PATH。
+当前 Skill 与公开 `tgfctl v2.2.0` 对齐。先从公开模块安装 `@latest`，再根据 Go 环境计算可执行文件绝对路径并验证版本。
+
+Windows PowerShell：
+
+```powershell
+$goBin = (go env GOBIN).Trim()
+if (-not $goBin) { $goBin = Join-Path (go env GOPATH).Trim() "bin" }
+go install github.com/thkhxm/tgf/v2/cmd/tgfctl@latest
+if ($LASTEXITCODE -ne 0) { throw "安装 tgfctl 失败" }
+$tgfctl = Join-Path $goBin "tgfctl.exe"
+if (-not (Test-Path -LiteralPath $tgfctl -PathType Leaf)) { throw "找不到 $tgfctl" }
+$tgfctlVersion = & $tgfctl version
+if ($LASTEXITCODE -ne 0 -or $tgfctlVersion -ne "tgfctl v2.2.0") { throw "tgfctl 版本异常: $tgfctlVersion" }
+```
+
+Linux / macOS：
+
+```bash
+go_bin="$(go env GOBIN)"
+if [ -z "$go_bin" ]; then go_bin="$(go env GOPATH)/bin"; fi
+if ! go install github.com/thkhxm/tgf/v2/cmd/tgfctl@latest; then
+  echo "安装 tgfctl 失败" >&2
+  exit 1
+fi
+tgfctl="$go_bin/tgfctl"
+if [ ! -x "$tgfctl" ]; then echo "找不到可执行文件: $tgfctl" >&2; exit 1; fi
+tgfctl_version="$("$tgfctl" version)"
+if [ "$tgfctl_version" != "tgfctl v2.2.0" ]; then echo "tgfctl 版本异常: $tgfctl_version" >&2; exit 1; fi
+```
+
+版本输出必须是正式的 `tgfctl v2.2.0`，不能是 `dev`、伪版本或旧版本。安装后文件不存在、版本不符或
+无法执行时立即停止并报告 Go 版本、`go env GOBIN`、`go env GOPATH` 和实际输出；不要静默退回 PATH
+中的另一份工具，也不要修改用户的全局 PATH。一次任务内的 `init` 与 `verify` 必须复用同一个已验证的
+可执行文件绝对路径，例如 PowerShell 使用 `& $tgfctl init ...` / `& $tgfctl verify ...`，Unix 使用
+`"$tgfctl" init ...` / `"$tgfctl" verify ...`。
+
+仅当 Go 能访问公开模块、但当前环境不允许写入 Go bin 目录时，才对本次任务的所有调用统一使用下面的
+`go run` 形式；不能在 `init` 后改回另一份 PATH 工具：
 
 ```bash
 go run github.com/thkhxm/tgf/v2/cmd/tgfctl@latest init \
@@ -54,6 +91,9 @@ go run github.com/thkhxm/tgf/v2/cmd/tgfctl@latest init \
   --tgf-version latest
 ```
 
+若 `go install` 与 `go run` 都因网络、Go 版本或模块校验失败，不得改用本地 tgf checkout 冒充公开版本；
+修复环境或明确报告阻断。不要为工具安装或普通业务项目永久设置 `GOWORK=off`。
+
 仅框架维护者测试尚未发布的 CLI 时，才可从明确的 tgf checkout 执行 `go run ./cmd/tgfctl`；
 生成项目本身仍必须是 GitHub module consumer，并通过下一节的来源检查。
 
@@ -65,10 +105,14 @@ go run github.com/thkhxm/tgf/v2/cmd/tgfctl@latest init \
 
 ## 4. 强制验证依赖来源
 
-生成完成后再次运行：
+生成完成后，用第 3 节固定的同一个已验证可执行文件再次运行 `tgfctl verify`。不要重新解析裸 PATH 命令：
+
+```powershell
+& $tgfctl verify --dir ./mygame
+```
 
 ```bash
-tgfctl verify --dir ./mygame
+"$tgfctl" verify --dir ./mygame
 ```
 
 如果使用 `go run`，保持同一来源：

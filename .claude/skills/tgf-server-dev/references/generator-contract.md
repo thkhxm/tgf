@@ -1,5 +1,15 @@
 # tgfctl 生成器契约
 
+## 工具发现与版本
+
+- 当前 Skill 基线是公开 `tgfctl v2.2.0`；先用 `go install github.com/thkhxm/tgf/v2/cmd/tgfctl@latest` 对齐。
+- 不依赖 PATH 猜测安装位置。`go env GOBIN` 非空时使用它，否则使用 `go env GOPATH` 的 `bin` 子目录；
+  Windows 文件名为 `tgfctl.exe`，Linux/macOS 为 `tgfctl`。
+- 安装后必须从计算出的绝对路径运行 `version`，拒绝 `dev`、伪版本、旧版本或不可执行文件。
+- 一次任务的 `init`、`verify`、重试和修复复检始终复用该绝对路径，禁止中途切回 PATH 中的另一份工具。
+- 仅当公开模块可访问但 Go bin 不可写时，统一退回 `go run .../cmd/tgfctl@latest`；安装与运行都失败时报告阻断，
+  不得用本地 checkout 冒充公开 CLI，也不得通过永久 `GOWORK=off` 掩盖 workspace 问题。
+
 ## 命令
 
 ```text

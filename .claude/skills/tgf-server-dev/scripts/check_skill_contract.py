@@ -19,6 +19,11 @@ def main() -> int:
         "public module": "github.com/thkhxm/tgf/v2",
         "latest policy": "@latest",
         "workspace policy": "go.work",
+        "do not trust stale PATH": "不要直接信任 PATH",
+        "GOBIN lookup": "go env GOBIN",
+        "GOPATH fallback": "go env GOPATH",
+        "released CLI baseline": "tgfctl v2.2.0",
+        "stable executable identity": "可执行文件绝对路径",
         "bounded repair": "最多修复 3 轮",
         "framework signal ownership": "框架统一处理 `SIGINT/SIGTERM`",
     }
