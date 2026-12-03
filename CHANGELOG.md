@@ -11,6 +11,12 @@
 可观测性接入：`doc/observability.md`
 发版流程：`doc/release-process.md`
 
+### Fixed
+
+- 修复 WSS 网关加载证书与私钥的顺序。使用 `WithGatewayOptions` 时，`WSTLSCert` 填证书路径，
+  `WSTLSKey` 填私钥路径。曾在 v2.2.0 对调路径的调用方，升级后请恢复按字段名配置。
+  旧入口 `WithGatewayWSS(port, path, key, cert)` 继续先传私钥、后传证书。
+
 ## [2.2.0] - 2026-07-24
 
 ### Added
