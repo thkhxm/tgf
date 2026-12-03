@@ -39,12 +39,17 @@
 rpc.GatewayOptions{
     TCPPort:   "8082",        // 空→默认 8230
     WSPath:    "/ws",         // 空→不启动 WebSocket
-    WSTLSKey:  "key.pem",     // 与 WSTLSCert 同时非空→WSS
-    WSTLSCert: "cert.pem",
+    WSTLSCert: "cert.pem",    // PEM 证书链路径
+    WSTLSKey:  "key.pem",     // 配对的 PEM 私钥路径
     KCP:       rpc.NewKCPBuilder("8300").WithAEADKey(key32), // nil→不启动 KCP
 }
 ```
 
+- 在包含 WSS 修复的版本中，同时设置 `WSPath`、`WSTLSCert` 和 `WSTLSKey` 即可启用 WSS。
+  已发布的 `v2.2.0` 中，`WithGatewayOptions` 和 `WithGatewayWSS` 都会把证书和私钥路径传反。
+  依赖仍锁定该版本时，可由反向代理终止 TLS，网关保留 `WSPath` 并省略两个 TLS 字段，
+  由代理将 WebSocket Upgrade 转发给内网 WS 网关。升级到包含此修复的正式版本后，按上述字段配置直连 WSS。
+- 旧入口 `WithGatewayWSS(port, path, key, cert)` 的位置参数顺序为私钥在前、证书在后。
 - KCP AEAD：`WithAEADKey(key)` 必须 32 字节；nil/空=明文（仅开发/内网）；
   长度非法启动期 panic（fail-fast，防静默明文）。
 - TCP/WS/KCP 可同时开，共享同一 GateService 与登录态。
@@ -184,7 +189,7 @@ cache.Set(&UserData{...}, "u001"); v, err := cache.Get("u001")
 // 分布式锁：lock, err := db.NewLock(key); defer db.UnLock(lock)
 ```
 
-简化入口：`db.NewDefaultAutoCacheManager[K, V]("前缀")`（内存+Redis 默认配置）。
+简化入口为 `db.NewDefaultAutoCacheManager`。类型参数使用 `K, V`，并传入键前缀（内存+Redis 默认配置）。
 
 ## 8. 日志 / metrics / trace
 
