@@ -14,6 +14,7 @@
   `tgfctl` 内嵌模板及 `tgf-server-dev` 工具链说明。
 - 公共模块依赖升级到 `github.com/thkhxm/rpcx/v2 v2.0.6` 和
   `github.com/thkhxm/rpcx-consul/v2 v2.0.4`。
+- 升级 Sonic 到支持 Go 1.27 的 v1.15.5，保持受支持平台的 JSON 加速路径。
 - `tgf-server-dev` 的新建流程固定使用公开 `tgfctl v2.2.1` 和 `tgf v2.2.1`。
 
 ### Fixed
