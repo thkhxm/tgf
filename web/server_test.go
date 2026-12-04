@@ -182,7 +182,11 @@ func TestServer_ShutdownTimeoutGivesUp(t *testing.T) {
 	// 再等客户端请求结束——避免测试自身泄漏 goroutine 卡住整个测试进程。
 	close(release)
 	select {
-	case <-errCh: // 不校验结果：超时放弃后连接的最终状态取决于 handler 何时返回
+	case requestErr := <-errCh:
+		// 超时放弃后连接的最终状态取决于 handler 何时返回，仅记录客户端错误。
+		if requestErr != nil {
+			t.Logf("停机超时后的客户端请求结果: %v", requestErr)
+		}
 	case <-time.After(5 * time.Second):
 		t.Fatal("放行 handler 后客户端请求应当结束")
 	}

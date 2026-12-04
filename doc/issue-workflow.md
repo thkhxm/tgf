@@ -34,7 +34,7 @@
 |------|--------|
 | tgf 版本 | 发布版直接写 `v2.0.x`；源码构建用 `git rev-parse --short HEAD` |
 | Go 版本 | `go version` |
-| OS / 部署环境 | OS + 架构；容器写镜像（如 `golang:1.26`）/ K8s |
+| OS / 部署环境 | OS + 架构；容器写镜像（如 `golang:1.27.4`）/ K8s |
 | 使用场景 | 单进程 / 分布式 / HTTP / 混合 |
 | 数据档位 | `WithCache` 选的档：`CacheModuleClose` / `CacheModuleRedis` / Redis+MySQL |
 | 复现步骤 | 一步步可操作的序列，注明复现概率 |
@@ -66,7 +66,7 @@ GitHub Issue 是**公开**的。粘贴**任何**日志 / 配置 / 命令输出�
 cat > /tmp/tgf-issue-body.md <<'EOF'
 ## 环境
 - tgf 版本: v2.0.0
-- Go 版本: go1.26.4 windows/amd64
+- Go 版本: go1.27.4 windows/amd64
 - OS: Windows 10 / amd64
 - 使用场景: 单进程（WithSingleProcess）
 - 数据档位: CacheModuleClose

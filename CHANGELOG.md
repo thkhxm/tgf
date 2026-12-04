@@ -6,6 +6,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- 框架组与工作区升级到 Go 1.27.0 最低版本、Go 1.27.4 工具链；同步 CI、Docker、
+  `tgfctl` 内嵌模板及 `tgf-server-dev` 工具链说明，已发布 v2.2.0 的版本要求保持原样。
+
 迁移指南：`doc/migration-v1-to-v2.md`
 架构图：`doc/architecture.md`
 可观测性接入：`doc/observability.md`

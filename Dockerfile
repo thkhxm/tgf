@@ -8,7 +8,7 @@
 # 如需走国内代理：
 #   docker build --build-arg GOPROXY=https://goproxy.cn,direct -t tgf:dev .
 
-ARG GO_VERSION=1.24.7
+ARG GO_VERSION=1.27.4
 FROM golang:${GO_VERSION}-alpine AS build
 
 ARG GOPROXY=https://proxy.golang.org,direct

@@ -8,7 +8,7 @@ PR 流程、提交规范、测试要求与编码规范。提 bug / 功能建议�
 
 ## 1. 开发环境
 
-- **Go 工具链 ≥ 1.26**（`go.mod` 声明 `go 1.26.0` / `toolchain go1.26.4`）。
+- **Go 工具链 ≥ 1.27**（`go.mod` 声明 `go 1.27.0` / `toolchain go1.27.4`）。
 - tgf 与两个 fork（`rpcx` / `rpcx-consul`）一起放在一个 Go **workspace**。贡献者从源码
   构建时，按 [`doc/architecture.md`](doc/architecture.md) 的布局把三个仓库检出到同级目录：
 
@@ -18,8 +18,8 @@ PR 流程、提交规范、测试要求与编码规范。提 bug / 功能建议�
   <workspace>/rpcx-consul  ← thkhxm/rpcx-consul fork
   ```
 
-  `tgf/go.mod` 内置指向 `../rpcx`、`../rpcx-consul` 的 path replace，因此 workspace 内与
-  `GOWORK=off` 单仓模式均可直接构建——**本地改 fork 立即生效，无需 `go get` 或 bump 版本**。
+  本地联合开发通过父目录 `go.work` 的 `use` 关联三个仓库，修改 fork 后会立即参与工作区构建。
+  `tgf/go.mod` 使用公开 fork 版本；发布隔离检查中使用 `GOWORK=off`，不向模块加入本地 path replace。
 - 中国大陆环境建议预先导出代理（见 `Makefile` 头部注释）：
 
   ```bash

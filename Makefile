@@ -1,6 +1,6 @@
 # tgf 主模块构建 / 测试 / 静态检查入口
 #
-# 本 Makefile 在 tgf/ 子目录下运行，假设已经配置了 Go 1.24+ 工具链。
+# 本 Makefile 在 tgf/ 子目录下运行，使用 Go 1.27+ 工具链，推荐 Go 1.27.4。
 # 中国大陆环境下建议预先导出：
 #   export GOSUMDB=sum.golang.google.cn
 #   export GOPROXY=https://goproxy.cn,direct

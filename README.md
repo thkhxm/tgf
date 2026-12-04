@@ -1,5 +1,5 @@
 [![Go Report Card](https://goreportcard.com/badge/github.com/thkhxm/tgf)](https://goreportcard.com/report/github.com/thkhxm/tgf)
-[![Go Version](https://img.shields.io/badge/go-1.26%2B-blue)](https://go.dev/)
+[![Go Version](https://img.shields.io/badge/go-1.27%2B-blue)](https://go.dev/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 # tgf
@@ -57,7 +57,7 @@ RPC 策略与 util 的完整“场景→example→证据→外部依赖”矩阵
 - **构建基线** — Makefile / .golangci.yml / Dockerfile / GitHub Actions CI 全套
 - **可观测性接口** — `tgf/metrics` 和 `tgf/trace` 两个新包，零外部依赖，默认 NoOp，业务按需写 Prometheus / OpenTelemetry adapter
 - **日志热路径优化** — `log.*Tag` 系列加 level + tag 前置过滤，新增 `InfoTagW` 等 `zap.Field` 风格 API，避免 Sprintf 分配
-- **依赖升级** — Go 1.26.4（最新稳定线）、go-sql-driver/mysql、ants、excelize、protobuf 等保守升级到主线
+- **依赖升级** — 当前源码使用 Go 1.27.4；go-sql-driver/mysql、ants、excelize、protobuf 等保守升级到主线
 
 ### 🌐 HTTP 一等公民（G 档）
 
@@ -91,7 +91,8 @@ RPC 策略与 util 的完整“场景→example→证据→外部依赖”矩阵
 
 ### 1. 安装
 
-要求 Go **1.26+**（go.mod 声明 `go 1.26.0` / `toolchain go1.26.4`）。
+当前源码要求 Go **1.27+**（go.mod 声明 `go 1.27.0` / `toolchain go1.27.4`）。
+已发布的 `v2.2.0` 仍以该版本的 `go.mod` 为准（Go 1.26.0）；本次工具链升级随后续版本发布。
 
 tgf 自 v2.0.0 起 module path 带 `/v2` 主版本后缀，新项目直接获取
 最新已发布版：
@@ -581,7 +582,7 @@ go run .
 
 ## 技术选型
 
-**Go 工具链**：Go 1.26+（go.mod 声明 `go 1.26.0` / `toolchain go1.26.4`）
+**Go 工具链**：当前源码 Go 1.27+（go.mod 声明 `go 1.27.0` / `toolchain go1.27.4`）
 
 | 类别 | 库 | 版本 | 用途 |
 |------|----|------|------|

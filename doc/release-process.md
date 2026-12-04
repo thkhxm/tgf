@@ -174,7 +174,7 @@ curl -fsSL https://goproxy.cn/github.com/thkhxm/tgf/v2/@v/v2.2.0.info
    - 破坏性变更要显著标注（如 C2 的静默失效风险）。
 2. **README.md / README.cn.md / README.en.md**：
    - 安装段 `go get github.com/thkhxm/tgf/v2@<新版本>`。
-   - Go 版本徽章与正文版本号（当前 `go 1.26`）。
+   - Go 版本徽章与正文版本号（当前源码 `go 1.27.0`、`toolchain go1.27.4`）。
    - `pkg.go.dev/github.com/thkhxm/tgf/v2` API 参考链接（带 `/v2`）。
    - README.md 底部签名行（`*tgf vX.Y.Z · 最后更新 YYYY-MM-DD*`）。
    - 路线图状态（已发布的档位标 ✅）。
@@ -214,6 +214,6 @@ curl -fsSL https://goproxy.cn/github.com/thkhxm/tgf/v2/@v/v2.2.0.info
 6. **GOWORK 干扰复验**：在 workspace 目录树内跑 `go get` 会被 `go.work` 接管，可能"看起来
    成功"其实用的是本地源码。复验务必在**仓库外**的临时模块里，并加 `GOWORK=off` 兜底。
 
-7. **toolchain 指令**：`go.mod` 声明 `go 1.26.0` + `toolchain go1.26.4`。用低于 1.26 的
-   PATH go 构建会因 `go` 指令版本不满足而失败（本机 PATH go 的自动 toolchain 下载有时不可
-   靠，见 `../CLAUDE.md`）。发版构建用 ≥ 1.26 的工具链。
+7. **toolchain 指令**：当前源码的 `go.mod` 声明 `go 1.27.0` + `toolchain go1.27.4`。
+   `GOTOOLCHAIN=auto` 可以自动获取所需工具链；禁用自动下载或网络不可用时，须预先安装兼容版本。
+   发版构建与 CI 使用 Go 1.27.4，并以 `go version` 确认实际执行版本。

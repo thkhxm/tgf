@@ -13,7 +13,9 @@ description: >
 
 ## 1. 先确认工具链与事实
 
-- Go 必须满足 `go 1.26.0`，推荐 `toolchain go1.26.4`；先执行 `go version`。
+- 推荐使用 Go 1.27.4，先执行 `go version`。当前框架源码与新版脚手架声明 `go 1.27.0`、
+  `toolchain go1.27.4`；已发布 `tgf/tgfctl v2.2.0` 仍声明 Go 1.26.0。本次源码升级尚未发布，
+  不得将公开 v2.2.0 的最低要求误写为 Go 1.27；实际要求以所选版本和生成项目的 `go.mod` 为准。
 - 业务依赖必须是 `github.com/thkhxm/tgf/v2` 的公开版本，不手写 rpcx/rpcx-consul，也不加本地 `replace`。
 - `@latest` 是默认且受支持的输入；`tgfctl` 必须先解析它，再把精确版本写入 `go.mod`。
 - 正常项目可以使用自己的 `go.work`。不要全局或无条件设置 `GOWORK=off`；它只适合发布隔离检查。

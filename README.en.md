@@ -1,7 +1,7 @@
 # tgf
 
 [![Go Report Card](https://goreportcard.com/badge/github.com/thkhxm/tgf)](https://goreportcard.com/report/github.com/thkhxm/tgf)
-[![Go Version](https://img.shields.io/badge/go-1.26%2B-blue)](https://go.dev/)
+[![Go Version](https://img.shields.io/badge/go-1.27%2B-blue)](https://go.dev/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 **tgf** is a distributed game server framework written in Go that also makes

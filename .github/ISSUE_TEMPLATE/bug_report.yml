@@ -40,7 +40,7 @@ body:
     attributes:
       label: Go 版本
       description: "`go version` 的输出。"
-      placeholder: "go1.26.4 windows/amd64"
+      placeholder: "go1.27.4 windows/amd64"
     validations:
       required: true
 
@@ -49,7 +49,7 @@ body:
     attributes:
       label: 操作系统 / 部署环境
       description: OS + 架构，容器请注明镜像 / K8s。
-      placeholder: "Windows 10 / Ubuntu 22.04 / Docker(golang:1.26) / K8s"
+      placeholder: "Windows 10 / Ubuntu 22.04 / Docker(golang:1.27.4) / K8s"
     validations:
       required: true
 

@@ -186,7 +186,9 @@ func TestServeMetrics_AuthEndToEnd(t *testing.T) {
 	done := ServeMetrics(p, addr, stop, WithToken("topsecret"), WithoutTokenFromEnv())
 	defer func() {
 		close(stop)
-		<-done
+		if stopErr := <-done; stopErr != nil {
+			t.Errorf("鉴权测试服务停机失败: %v", stopErr)
+		}
 	}()
 
 	url := "http://" + addr + "/metrics"

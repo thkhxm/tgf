@@ -184,7 +184,11 @@ cache.Set(&UserData{...}, "u001"); v, err := cache.Get("u001")
 // 分布式锁：lock, err := db.NewLock(key); defer db.UnLock(lock)
 ```
 
-简化入口：`db.NewDefaultAutoCacheManager[K, V]("前缀")`（内存+Redis 默认配置）。
+简化入口（内存+Redis 默认配置）：
+
+```go
+db.NewDefaultAutoCacheManager[K, V]("前缀")
+```
 
 ## 8. 日志 / metrics / trace
 
