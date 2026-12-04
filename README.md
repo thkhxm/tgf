@@ -594,7 +594,7 @@ go run .
 | 日志 | [zap](https://go.uber.org/zap) | v1.27.1 | 结构化日志 |
 | 日志切割 | [lumberjack.v2](https://gopkg.in/natefinch/lumberjack.v2) | v2.2.1 | 滚动归档 |
 | 并发 | [ants/v2](https://github.com/panjf2000/ants) | v2.12.0 | 协程池 |
-| JSON | [sonic](https://github.com/bytedance/sonic) | v1.15.0 | 高性能 JSON |
+| JSON | [sonic](https://github.com/bytedance/sonic) | v1.15.5 | 高性能 JSON |
 | 线程安全集合 | [cornelk/hashmap](https://github.com/cornelk/hashmap) | v1.0.8 | 无锁 map |
 | ID 生成 | [bwmarrin/snowflake](https://github.com/bwmarrin/snowflake) | v0.3.0 | Snowflake |
 | 一致性哈希 | [edwingeng/doublejump](https://github.com/edwingeng/doublejump) | v1.0.1 | jump consistent hash |
