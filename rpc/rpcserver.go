@@ -429,10 +429,9 @@ type GatewayOptions struct {
 	TCPPort string
 	// WSPath 是 WebSocket 路径。为空时不启动 WS。
 	WSPath string
-	// WSTLSCert / WSTLSKey 同时非空时启用 WSS（WS over TLS）。
-	// 注意 v1 的 WithGatewayWSS 参数顺序是 (port, path, key, cert)，字段名方向是
-	// cert 在前 key 在后——这里的命名沿用 builder.WithWss(key, cert) 的方向。
-	WSTLSKey  string
+	// WSTLSKey 是 PEM 私钥文件路径，与 WSTLSCert 一起配置时为 WebSocket 启用 TLS。
+	WSTLSKey string
+	// WSTLSCert 是与私钥配对的 PEM 证书链文件路径。
 	WSTLSCert string
 	// KCP 非 nil 时挂 KCP listener 到 GateService，和 TCP/WS 共享生命周期。
 	KCP IKCPBuilder
@@ -451,7 +450,7 @@ func (s *Server) WithGatewayOptions(opt GatewayOptions) *Server {
 			builder.WithWSPath(opt.WSPath)
 		}
 		if opt.WSTLSKey != "" && opt.WSTLSCert != "" {
-			builder.WithWss(opt.WSTLSKey, opt.WSTLSCert)
+			builder.WithWss(opt.WSTLSCert, opt.WSTLSKey)
 		}
 
 		var gateway IService
@@ -476,7 +475,7 @@ func (s *Server) WithGateway(port string) *Server {
 	return s.WithGatewayOptions(GatewayOptions{TCPPort: port})
 }
 
-// WithGatewayWSS 老式 WSS 网关入口。
+// WithGatewayWSS 老式 WSS 网关入口，沿用先私钥、后证书的参数顺序。
 //
 // Deprecated: 使用 WithGatewayOptions。
 func (s *Server) WithGatewayWSS(port, path, key, cert string) *Server {
