@@ -41,6 +41,15 @@ and a **distributed game service** ([`example/single_process/`](example/single_p
 - 🏗️ **Builder unified** — `WithGatewayOptions` / `WithStandalone` /
   `WithSingleProcess` replace v1's parallel entry points
 
+## Install v2.2.1
+
+Requires Go 1.27.0 or later. Go 1.27.4 is recommended.
+
+```bash
+go get github.com/thkhxm/tgf/v2@v2.2.1
+go install github.com/thkhxm/tgf/v2/cmd/tgfctl@v2.2.1
+```
+
 ## One-liner: tgf v2 single-process mode
 
 ```go

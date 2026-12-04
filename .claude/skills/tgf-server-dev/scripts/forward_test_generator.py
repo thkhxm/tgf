@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build tgfctl and forward-test all profiles as external module consumers."""
+"""验证 tgfctl 生成的各类项目能作为外部模块使用。"""
 
 from __future__ import annotations
 
@@ -27,19 +27,26 @@ def run(command: list[str], cwd: Path, env: dict[str, str]) -> subprocess.Comple
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--repo", type=Path, required=True)
-    parser.add_argument("--tgf-version", default="latest")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--repo", type=Path)
+    source.add_argument("--tgfctl", type=Path)
+    parser.add_argument("--tgf-version", default="v2.2.1")
     parser.add_argument("--go", default=shutil.which("go") or "go")
     args = parser.parse_args()
 
-    repo = args.repo.resolve()
     env = os.environ.copy()
     env.pop("GOWORK", None)
     with tempfile.TemporaryDirectory(prefix="tgf-forward-") as raw:
         root = Path(raw).resolve()
         suffix = ".exe" if os.name == "nt" else ""
-        binary = root / f"tgfctl{suffix}"
-        run([args.go, "build", "-o", str(binary), "./cmd/tgfctl"], repo, env)
+        if args.tgfctl:
+            binary = args.tgfctl.resolve(strict=True)
+            version = run([str(binary), "version"], root, env).stdout.strip()
+            if version != f"tgfctl {args.tgf_version}":
+                raise RuntimeError(f"公开 CLI 版本不符：{version}")
+        else:
+            binary = root / f"tgfctl{suffix}"
+            run([args.go, "build", "-o", str(binary), "./cmd/tgfctl"], args.repo.resolve(), env)
 
         results: list[dict[str, str]] = []
         for profile, data, protocol, deploy in CASES:
@@ -58,8 +65,10 @@ def main() -> int:
             ]
             created = run(command, root, env)
             payload = json.loads(created.stdout)
-            if not payload.get("tgfVersion"):
-                raise RuntimeError(f"{profile}: missing resolved tgfVersion")
+            if not payload.get("tgfVersion") or (
+                args.tgf_version != "latest" and payload["tgfVersion"] != args.tgf_version
+            ):
+                raise RuntimeError(f"{profile}: 实际 tgf 版本与验证目标不一致")
             go_mod = (destination / "go.mod").read_text(encoding="utf-8")
             if "replace github.com/thkhxm/tgf/v2" in go_mod or " latest" in go_mod:
                 raise RuntimeError(f"{profile}: unpinned or replaced tgf dependency")

@@ -6,15 +6,15 @@
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-05
+
 ### Changed
 
 - 框架组与工作区升级到 Go 1.27.0 最低版本、Go 1.27.4 工具链；同步 CI、Docker、
-  `tgfctl` 内嵌模板及 `tgf-server-dev` 工具链说明，已发布 v2.2.0 的版本要求保持原样。
-
-迁移指南：`doc/migration-v1-to-v2.md`
-架构图：`doc/architecture.md`
-可观测性接入：`doc/observability.md`
-发版流程：`doc/release-process.md`
+  `tgfctl` 内嵌模板及 `tgf-server-dev` 工具链说明。
+- 公共模块依赖升级到 `github.com/thkhxm/rpcx/v2 v2.0.6` 和
+  `github.com/thkhxm/rpcx-consul/v2 v2.0.4`。
+- `tgf-server-dev` 的新建流程固定使用公开 `tgfctl v2.2.1` 和 `tgf v2.2.1`。
 
 ### Fixed
 

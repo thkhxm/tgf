@@ -1,6 +1,6 @@
 # tgf 发版流程
 
-> 最后更新：2026-07-24（v2.2.0 与 tgfctl 发布）
+> 最后更新：2026-12-05（v2.2.1 与 tgfctl 发布）
 > 目标读者：tgf 的维护者 / 有发版权限的人
 
 本文档描述 tgf 主模块（`github.com/thkhxm/tgf/v2`）及其两个 fork 依赖
@@ -35,8 +35,8 @@
 
 | fork module path | 当前 tag |
 |------------------|---------|
-| `github.com/thkhxm/rpcx/v2` | `v2.0.5` |
-| `github.com/thkhxm/rpcx-consul/v2` | `v2.0.3` |
+| `github.com/thkhxm/rpcx/v2` | `v2.0.6` |
+| `github.com/thkhxm/rpcx-consul/v2` | `v2.0.4` |
 
 fork 的版本号与 tgf 的版本号**不要求同步**——它们是独立模块，各自按自己的变更节奏走
 SemVer。tgf 通过 `go.mod` 的 `require` 钉住具体 fork tag。
@@ -50,7 +50,7 @@ SemVer。tgf 通过 `go.mod` 的 `require` 钉住具体 fork tag。
 2. 给 fork 仓库 **bump 一个新 tag**（如 `rpcx/v2` 从 `v2.0.5` → `v2.0.6`）；
 3. 把新 fork tag 推到 fork 的远端仓库；
 4. 回到 `tgf/go.mod`，把对应 `require` 行升到新 fork tag
-   （`github.com/thkhxm/rpcx/v2 v2.0.5`）；
+   （`github.com/thkhxm/rpcx/v2 v2.0.6`）；
 5. `cd tgf && go mod tidy`；随后用 `GOWORK=off` 验证远端 tag 能真正解析（见 §4）；
 6. tgf 自身再按需 bump 版本（fork 升级若引入行为变化，至少 PATCH）。
 
@@ -100,10 +100,10 @@ SemVer。tgf 通过 `go.mod` 的 `require` 钉住具体 fork tag。
 git status
 
 # 2. 打带 v 前缀的 SemVer tag（不带 /v2，/v2 只在 go.mod module 行）
-git tag v2.0.5
+git tag v2.0.6
 
 # 3. 推 tag 到远端
-git push origin v2.0.5
+git push origin v2.0.6
 ```
 
 ### 3.2 tgf 主模块
@@ -113,10 +113,10 @@ git push origin v2.0.5
 git status
 
 # 2. 打 tag（SemVer，带 v 前缀，不带 /v2）
-git tag v2.2.0
+git tag v2.2.1
 
 # 3. 推 tag
-git push origin v2.2.0
+git push origin v2.2.1
 ```
 
 > 一个提交上只打一个 tag。补发时若该提交已被消费，**不要移动旧 tag**（goproxy 会缓存，
@@ -134,18 +134,18 @@ mkdir /tmp/tgf-verify && cd /tmp/tgf-verify
 go mod init verify
 
 # 关键：用 GOFLAGS=-mod=mod，并确保不在 workspace 内（GOWORK=off 兜底）
-GOWORK=off go get github.com/thkhxm/tgf/v2@v2.2.0
+GOWORK=off go get github.com/thkhxm/tgf/v2@v2.2.1
 ```
 
 复验要点：
 
-- [ ] `go get` 能解析到刚发的 `v2.2.0`（而不是 `latest` 落到旧版本或报 `unknown revision`）。
-- [ ] `go.sum` 里出现 `github.com/thkhxm/tgf/v2 v2.2.0` 及其依赖的 fork tag
-      （`github.com/thkhxm/rpcx/v2 v2.0.5` 等）。
+- [ ] `go get` 解析到指定的 `v2.2.1`。
+- [ ] `go.sum` 里出现 `github.com/thkhxm/tgf/v2 v2.2.1` 及其依赖的 fork tag
+      （`github.com/thkhxm/rpcx/v2 v2.0.6` 等）。
 - [ ] 写一个最小 `main.go`（`import ".../tgf/v2/rpc"` + `rpc.NewRPCServer()...Run()`）能
       `GOWORK=off go build` 通过——证明**下游无需任何 replace** 即可消费。
 - [ ] fork tag 也能独立被 goproxy 解析：
-      `GOWORK=off go get github.com/thkhxm/rpcx/v2@v2.0.5`。
+      `GOWORK=off go get github.com/thkhxm/rpcx/v2@v2.0.6`。
 
 代理与校验环境（本机当前值，供参考）：
 
@@ -156,9 +156,9 @@ GOWORK=off go get github.com/thkhxm/tgf/v2@v2.2.0
 
 ```bash
 # 直接命中源站（绕过代理缓存），或手动触发代理回源
-GOPROXY=direct GOWORK=off go get github.com/thkhxm/tgf/v2@v2.2.0
+GOPROXY=direct GOWORK=off go get github.com/thkhxm/tgf/v2@v2.2.1
 # 或显式请求一次代理的 .info，促其回源缓存该 tag
-curl -fsSL https://goproxy.cn/github.com/thkhxm/tgf/v2/@v/v2.2.0.info
+curl -fsSL https://goproxy.cn/github.com/thkhxm/tgf/v2/@v/v2.2.1.info
 ```
 
 ---

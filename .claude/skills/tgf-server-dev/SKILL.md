@@ -13,11 +13,9 @@ description: >
 
 ## 1. 先确认工具链与事实
 
-- 推荐使用 Go 1.27.4，先执行 `go version`。当前框架源码与新版脚手架声明 `go 1.27.0`、
-  `toolchain go1.27.4`；已发布 `tgf/tgfctl v2.2.0` 仍声明 Go 1.26.0。本次源码升级尚未发布，
-  不得将公开 v2.2.0 的最低要求误写为 Go 1.27；实际要求以所选版本和生成项目的 `go.mod` 为准。
+- tgf 和 tgfctl v2.2.1 最低要求 Go 1.27.0，推荐 Go 1.27.4。先执行 `go version`。
 - 业务依赖必须是 `github.com/thkhxm/tgf/v2` 的公开版本，不手写 rpcx/rpcx-consul，也不加本地 `replace`。
-- `@latest` 是默认且受支持的输入；`tgfctl` 必须先解析它，再把精确版本写入 `go.mod`。
+- 新建项目使用 `tgfctl v2.2.1`，显式传入 `--tgf-version v2.2.1`，把同一公开版本写入 `go.mod`。
 - 正常项目可以使用自己的 `go.work`。不要全局或无条件设置 `GOWORK=off`；它只适合发布隔离检查。
 - 框架统一处理 `SIGINT/SIGTERM`。业务 `main` 只等待 `Run()` 返回，禁止再写 `signal.Notify` 抢占信号。
 
@@ -42,19 +40,19 @@ description: >
 ## 3. 调用生成器
 
 不要直接信任 PATH 中的 `tgfctl`：它可能是旧版，且 `go install` 的输出目录也可能不在 PATH。
-当前 Skill 与公开 `tgfctl v2.2.0` 对齐。先从公开模块安装 `@latest`，再根据 Go 环境计算可执行文件绝对路径并验证版本。
+当前 Skill 使用 `tgfctl v2.2.1`。安装这个固定版本，再根据 Go 环境计算可执行文件绝对路径并验证版本。
 
 Windows PowerShell：
 
 ```powershell
 $goBin = (go env GOBIN).Trim()
 if (-not $goBin) { $goBin = Join-Path (go env GOPATH).Trim() "bin" }
-go install github.com/thkhxm/tgf/v2/cmd/tgfctl@latest
+go install github.com/thkhxm/tgf/v2/cmd/tgfctl@v2.2.1
 if ($LASTEXITCODE -ne 0) { throw "安装 tgfctl 失败" }
 $tgfctl = Join-Path $goBin "tgfctl.exe"
 if (-not (Test-Path -LiteralPath $tgfctl -PathType Leaf)) { throw "找不到 $tgfctl" }
 $tgfctlVersion = & $tgfctl version
-if ($LASTEXITCODE -ne 0 -or $tgfctlVersion -ne "tgfctl v2.2.0") { throw "tgfctl 版本异常: $tgfctlVersion" }
+if ($LASTEXITCODE -ne 0 -or $tgfctlVersion -ne "tgfctl v2.2.1") { throw "tgfctl 版本异常: $tgfctlVersion" }
 ```
 
 Linux / macOS：
@@ -62,17 +60,17 @@ Linux / macOS：
 ```bash
 go_bin="$(go env GOBIN)"
 if [ -z "$go_bin" ]; then go_bin="$(go env GOPATH)/bin"; fi
-if ! go install github.com/thkhxm/tgf/v2/cmd/tgfctl@latest; then
+if ! go install github.com/thkhxm/tgf/v2/cmd/tgfctl@v2.2.1; then
   echo "安装 tgfctl 失败" >&2
   exit 1
 fi
 tgfctl="$go_bin/tgfctl"
 if [ ! -x "$tgfctl" ]; then echo "找不到可执行文件: $tgfctl" >&2; exit 1; fi
 tgfctl_version="$("$tgfctl" version)"
-if [ "$tgfctl_version" != "tgfctl v2.2.0" ]; then echo "tgfctl 版本异常: $tgfctl_version" >&2; exit 1; fi
+if [ "$tgfctl_version" != "tgfctl v2.2.1" ]; then echo "tgfctl 版本异常: $tgfctl_version" >&2; exit 1; fi
 ```
 
-版本输出必须是正式的 `tgfctl v2.2.0`，不能是 `dev`、伪版本或旧版本。安装后文件不存在、版本不符或
+版本输出必须是正式的 `tgfctl v2.2.1`，不能是 `dev`、伪版本或旧版本。安装后文件不存在、版本不符或
 无法执行时立即停止并报告 Go 版本、`go env GOBIN`、`go env GOPATH` 和实际输出；不要静默退回 PATH
 中的另一份工具，也不要修改用户的全局 PATH。一次任务内的 `init` 与 `verify` 必须复用同一个已验证的
 可执行文件绝对路径，例如 PowerShell 使用 `& $tgfctl init ...` / `& $tgfctl verify ...`，Unix 使用
@@ -82,7 +80,7 @@ if [ "$tgfctl_version" != "tgfctl v2.2.0" ]; then echo "tgfctl 版本异常: $tg
 `go run` 形式；不能在 `init` 后改回另一份 PATH 工具：
 
 ```bash
-go run github.com/thkhxm/tgf/v2/cmd/tgfctl@latest init \
+go run github.com/thkhxm/tgf/v2/cmd/tgfctl@v2.2.1 init \
   --module github.com/acme/mygame \
   --dir ./mygame \
   --profile single \
@@ -90,7 +88,7 @@ go run github.com/thkhxm/tgf/v2/cmd/tgfctl@latest init \
   --protocol tcp \
   --deploy local \
   --security dev-generated \
-  --tgf-version latest
+  --tgf-version v2.2.1
 ```
 
 若 `go install` 与 `go run` 都因网络、Go 版本或模块校验失败，不得改用本地 tgf checkout 冒充公开版本；
@@ -120,12 +118,12 @@ go run github.com/thkhxm/tgf/v2/cmd/tgfctl@latest init \
 如果使用 `go run`，保持同一来源：
 
 ```bash
-go run github.com/thkhxm/tgf/v2/cmd/tgfctl@latest verify --dir ./mygame
+go run github.com/thkhxm/tgf/v2/cmd/tgfctl@v2.2.1 verify --dir ./mygame
 ```
 
 通过条件：
 
-- `go.mod` 直接 `require github.com/thkhxm/tgf/v2 v2.x.y`，版本非 `latest`、非空；
+- 新建项目的 `go.mod` 直接 `require github.com/thkhxm/tgf/v2 v2.2.1`；
 - `go.mod` 不含指向 tgf/rpcx/rpcx-consul 的本地 `replace`；
 - `go list -m -json github.com/thkhxm/tgf/v2` 有固定 `Version`，没有 `Replace`，也不是 workspace 主模块；
 - 当前项目自己的 `go.work` 可以存在，但不能 `use` 本地 tgf 源码或把 tgf 替换成本地目录。
@@ -174,7 +172,7 @@ go mod tidy
 go test ./...
 go build ./...
 go vet ./...
-tgfctl verify --dir .
+<已验证的 tgfctl 绝对路径> verify --dir .
 ```
 
 然后按 profile 做真实冒烟：HTTP 必须实际请求 `/health` 和业务路由；游戏服至少启动并验证端口/robot；

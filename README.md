@@ -91,14 +91,14 @@ RPC 策略与 util 的完整“场景→example→证据→外部依赖”矩阵
 
 ### 1. 安装
 
-当前源码要求 Go **1.27+**（go.mod 声明 `go 1.27.0` / `toolchain go1.27.4`）。
-已发布的 `v2.2.0` 仍以该版本的 `go.mod` 为准（Go 1.26.0）；本次工具链升级随后续版本发布。
+v2.2.1 要求 Go **1.27+**（go.mod 声明 `go 1.27.0` / `toolchain go1.27.4`）。
 
 tgf 自 v2.0.0 起 module path 带 `/v2` 主版本后缀，新项目直接获取
 最新已发布版：
 
 ```bash
-go get github.com/thkhxm/tgf/v2@latest
+go get github.com/thkhxm/tgf/v2@v2.2.1
+go install github.com/thkhxm/tgf/v2/cmd/tgfctl@v2.2.1
 ```
 
 需要可复现构建时，将首次解析后写入 `go.mod` 的确切版本（例如
@@ -643,4 +643,4 @@ MIT License — 见 [LICENSE](LICENSE)。
 
 ---
 
-*tgf v2.2.0 · 最后更新 2026-07-24*
+*tgf v2.2.1 · 最后更新 2026-12-05*

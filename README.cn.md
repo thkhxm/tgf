@@ -36,6 +36,13 @@ rpc.NewRPCServer().
 
 ## 快速上手
 
+v2.2.1 最低要求 Go 1.27.0，推荐 Go 1.27.4。
+
+```bash
+go get github.com/thkhxm/tgf/v2@v2.2.1
+go install github.com/thkhxm/tgf/v2/cmd/tgfctl@v2.2.1
+```
+
 见主文档 [`README.md`](README.md) 的"5 分钟快速上手"章节。
 可以直接跑 [`example/`](example/) 下的 11 个示例项目：
 
